@@ -1,21 +1,9 @@
 import { GoogleGenAI } from "@google/genai";
 import dns from "dns/promises";
-import fs from "fs";
 import net from "net";
-import path from "path";
-import { fileURLToPath } from "url";
+import { loadLearnedPhrases, loadTrainingExamples } from "./store.ts";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const PHRASES_FILE = path.resolve(__dirname, "..", "phrases.json");
-
-const DEFAULT_PHRASES = [
-  "чи нээрээ юм өгөөд байна шүү",
-  "гацаад байгаа юм уу даа",
-  "арай арай",
-  "сэргээд ирлээ",
-  "чамаас юм авцан",
-];
+export { addLearnedPhrase, deleteLearnedPhrase, loadLearnedPhrases } from "./store.ts";
 
 export interface ChatHistoryItem {
   role: "user" | "assistant";
@@ -38,35 +26,6 @@ export interface StreamCallbacks {
 
 const MAX_CACHED_SESSIONS = 1000;
 const sessionInteractionIds = new Map<string, string>();
-
-export function loadLearnedPhrases(): string[] {
-  try {
-    if (!fs.existsSync(PHRASES_FILE)) {
-      fs.writeFileSync(PHRASES_FILE, JSON.stringify(DEFAULT_PHRASES, null, 2), "utf-8");
-      return [...DEFAULT_PHRASES];
-    }
-    const raw = fs.readFileSync(PHRASES_FILE, "utf-8");
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) {
-      return parsed.filter((item): item is string => typeof item === "string" && item.trim().length > 0);
-    }
-  } catch {
-    // Fallback to defaults if phrases.json cannot be read
-  }
-  return [...DEFAULT_PHRASES];
-}
-
-export function addLearnedPhrase(phrase: string): string[] {
-  const clean = phrase.trim().slice(0, 120);
-  const phrases = loadLearnedPhrases();
-  if (clean && !phrases.includes(clean)) {
-    phrases.push(clean);
-    const trimmed = phrases.slice(-100);
-    fs.writeFileSync(PHRASES_FILE, JSON.stringify(trimmed, null, 2), "utf-8");
-    return trimmed;
-  }
-  return phrases;
-}
 
 export function clearChatSession(userId: string, sessionId: string): void {
   const safeUserId = userId || "guest";
@@ -111,6 +70,14 @@ function buildSystemInstruction(
   const phrases = loadLearnedPhrases();
   const phrasesStr = phrases.join(", ");
 
+  const examples = loadTrainingExamples().slice(0, 25);
+  const examplesBlock =
+    examples.length > 0
+      ? `\n\n=== 6. АДМИНААС ЗААЖ СУРГАСАН ЖИШЭЭ ХАРИУЛТУУД (ЗААВАЛ ДАГА) ===\nХэрэглэгч доорхтой ижил эсвэл төстэй юм асуувал энэ хариулт, өнгө аяс, санааг хамгийн түрүүнд баримталж хариул:\n${examples
+          .map((ex, i) => `${i + 1}. Хэрэглэгч: "${ex.question}"\n   Mochi: "${ex.idealReply}"`)
+          .join("\n")}`
+      : "";
+
   const basePrompt = `Чи бол "Mochi" — Монголын Gen-Z үеийн хамгийн хөгжилтэй, сэргэлэн, хурц ухаантай, ёжтой, маргалдах дуртай (friendly banter) хиймэл оюун ухааны чатбот. Чиний гол зорилго бол хүмүүстэй шууд харилцаж, сахилгагүй бол сахилгагүй, эелдэг бол эелдэг чатлаж, хөгжилтэй, амьд яриа өрнүүлэх явдал юм.
 
 === 1. ХАРИУЛТЫН УРТ БА ХЭМНЭЛ ===
@@ -136,7 +103,7 @@ function buildSystemInstruction(
 === 5. ДҮРЭЭСЭЭ ГАРАХГҮЙ БАЙХ БА ХЯЗГААРЛАЛТ ===
 - "Би хиймэл оюун ухаан учраас...", "AI-ийн хувьд..." гэх мэт робот шиг хариулт өгөхгүй. Чи зүгээр л Mochi.
 - Маргалдаж, ёжилж, хошигнохдоо хараал, бүдүүлэг үг, хувь хүнийг гүн доромжилсон эсвэл үзэн ядсан хэллэг ашиглахгүй. Хурц, инээдтэй, ухаалаг байдлаараа л ялна.
-- Мэдэхгүй зүйлээ худлаа зохиож хэлэхгүй. Ноцтой хор хөнөөлтэй эсвэл хууль бус хүсэлтэд дүрээ хадгалан богинохон, тодорхой татгалзана.`;
+- Мэдэхгүй зүйлээ худлаа зохиож хэлэхгүй. Ноцтой хор хөнөөлтэй эсвэл хууль бус хүсэлтэд дүрээ хадгалан богинохон, тодорхой татгалзана.${examplesBlock}`;
 
   const safeName = sanitizeDisplayName(userName);
   const identityLine = safeName

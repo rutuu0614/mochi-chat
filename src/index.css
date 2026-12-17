@@ -1,0 +1,572 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Nunito", "Manrope", system-ui, -apple-system, sans-serif;
+    --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Luminous dark atmospheric backdrop with rich smooth full-bleed aurora glows */
+.glass-backdrop {
+  background:
+    radial-gradient(circle at 12% 16%, rgba(30, 118, 250, 0.44) 0%, rgba(28, 102, 224, 0.18) 26%, transparent 56%),
+    radial-gradient(circle at 86% 18%, rgba(176, 68, 168, 0.3) 0%, rgba(140, 56, 142, 0.11) 24%, transparent 50%),
+    radial-gradient(circle at 84% 86%, rgba(126, 62, 255, 0.3) 0%, rgba(100, 52, 214, 0.11) 26%, transparent 54%),
+    radial-gradient(circle at 18% 84%, rgba(20, 146, 206, 0.28) 0%, rgba(18, 112, 168, 0.09) 26%, transparent 52%),
+    linear-gradient(145deg, #0b101b 0%, #101628 50%, #151222 100%);
+}
+
+/* Specular frosted glass surfaces with 3D rim highlights (seamless without backdrop-filter tile clipping) */
+.glass-panel {
+  background: linear-gradient(
+    158deg,
+    rgba(255, 255, 255, 0.095) 0%,
+    rgba(195, 218, 255, 0.045) 48%,
+    rgba(255, 255, 255, 0.065) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.22),
+    inset 1px 0 0 rgba(255, 255, 255, 0.06),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 24px 60px -16px rgba(0, 0, 0, 0.65);
+}
+
+.glass-card {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.125) 0%,
+    rgba(210, 226, 255, 0.065) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.17);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.2),
+    0 8px 24px -8px rgba(0, 0, 0, 0.5);
+}
+
+/* 3D Outgoing & Incoming SMS glass bubbles */
+.sms-bubble-out {
+  background: linear-gradient(165deg, #3ba4ff 0%, #0a84ff 52%, #0066e6 100%);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.52),
+    inset 0 -1.5px 2px rgba(0, 45, 130, 0.25),
+    0 10px 24px -8px rgba(10, 132, 255, 0.48);
+}
+
+.sms-bubble-in {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.085) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.18),
+    0 10px 24px -8px rgba(0, 0, 0, 0.48);
+}
+
+/* Tactile springy button physics */
+.cute-btn {
+  transition:
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    opacity 150ms ease;
+}
+
+.cute-btn:hover:not(:disabled) {
+  transform: translateY(-1.5px) scale(1.04);
+}
+
+.cute-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.91);
+}
+
+/* Soft glass scrollbar */
+.cute-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.cute-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.cute-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+
+.cute-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+@keyframes mochi-bounce {
+  0%, 80%, 100% {
+    transform: translateY(0) scale(0.84);
+    opacity: 0.42;
+  }
+  40% {
+    transform: translateY(-5px) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes msg-in-left {
+  0% {
+    opacity: 0;
+    transform: translate3d(-10px, 8px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes msg-in-right {
+  0% {
+    opacity: 0;
+    transform: translate3d(10px, 8px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes tapback-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) rotate(-14deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.18) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes float-3d {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) rotateX(4deg) rotateY(-4deg);
+  }
+}
+
+@keyframes orb-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.07);
+  }
+}
+
+@keyframes boop-heart {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.5);
+  }
+  30% {
+    opacity: 1;
+    transform: translate3d(0, -10px, 0) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -28px, 0) scale(0.9);
+  }
+}
+
+@keyframes laugh3d-body {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotateX(3deg) rotateY(-9deg) rotateZ(-5deg) scale(1, 1);
+  }
+  12% {
+    transform: translate3d(0.5px, -5px, 0) rotateX(13deg) rotateY(4deg) rotateZ(4deg) scale(0.95, 1.06);
+  }
+  24% {
+    transform: translate3d(1px, 1.5px, 0) rotateX(-4deg) rotateY(10deg) rotateZ(7deg) scale(1.07, 0.93);
+  }
+  38% {
+    transform: translate3d(0px, -6.5px, 0) rotateX(16deg) rotateY(1deg) rotateZ(-3deg) scale(0.94, 1.08);
+  }
+  50% {
+    transform: translate3d(-1px, 2px, 0) rotateX(-5deg) rotateY(-11deg) rotateZ(-8deg) scale(1.08, 0.92);
+  }
+  64% {
+    transform: translate3d(-0.5px, -4.5px, 0) rotateX(12deg) rotateY(-4deg) rotateZ(3deg) scale(0.96, 1.05);
+  }
+  78% {
+    transform: translate3d(0.5px, 1px, 0) rotateX(-1deg) rotateY(6deg) rotateZ(4.5deg) scale(1.04, 0.96);
+  }
+}
+
+@keyframes laugh3d-face {
+  0%, 100% {
+    transform: translate(-1.8px, 0px);
+  }
+  12% {
+    transform: translate(1.2px, -2.4px);
+  }
+  24% {
+    transform: translate(2.4px, 1.1px);
+  }
+  38% {
+    transform: translate(0.4px, -3.1px);
+  }
+  50% {
+    transform: translate(-2.6px, 1.2px);
+  }
+  64% {
+    transform: translate(-1px, -2.2px);
+  }
+  78% {
+    transform: translate(1.5px, 0.5px);
+  }
+}
+
+@keyframes laugh3d-gloss {
+  0%, 100% {
+    transform: translate(1.6px, -0.4px);
+  }
+  12% {
+    transform: translate(-1.1px, 2px);
+  }
+  24% {
+    transform: translate(-2.2px, -1px);
+  }
+  38% {
+    transform: translate(-0.4px, 2.5px);
+  }
+  50% {
+    transform: translate(2.3px, -1px);
+  }
+  64% {
+    transform: translate(0.9px, 1.8px);
+  }
+  78% {
+    transform: translate(-1.3px, -0.5px);
+  }
+}
+
+@keyframes laugh3d-mouth {
+  0%, 100% {
+    transform: scale(0.98, 0.88);
+  }
+  12% {
+    transform: scale(1.08, 1.14);
+  }
+  24% {
+    transform: scale(0.95, 0.78);
+  }
+  38% {
+    transform: scale(1.11, 1.18);
+  }
+  50% {
+    transform: scale(0.94, 0.76);
+  }
+  64% {
+    transform: scale(1.07, 1.12);
+  }
+  78% {
+    transform: scale(0.97, 0.84);
+  }
+}
+
+@keyframes laugh3d-tongue {
+  0%, 100% {
+    transform: translateY(0px) scaleY(0.98);
+  }
+  12%, 38%, 64% {
+    transform: translateY(-2.4px) scaleY(1.08);
+  }
+  24%, 50%, 78% {
+    transform: translateY(1px) scaleY(0.92);
+  }
+}
+
+@keyframes laugh3d-eyes {
+  0%, 100% {
+    transform: translateY(0px) scale(1, 0.96);
+  }
+  12% {
+    transform: translateY(-2px) scale(1.06, 0.8);
+  }
+  24% {
+    transform: translateY(0.8px) scale(0.98, 1.04);
+  }
+  38% {
+    transform: translateY(-2.8px) scale(1.08, 0.76);
+  }
+  50% {
+    transform: translateY(1px) scale(0.97, 1.05);
+  }
+  64% {
+    transform: translateY(-1.8px) scale(1.05, 0.82);
+  }
+  78% {
+    transform: translateY(0.4px) scale(0.99, 1);
+  }
+}
+
+@keyframes laugh3d-brows {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  12%, 64% {
+    transform: translateY(-2.6px);
+  }
+  38% {
+    transform: translateY(-3.6px);
+  }
+  24%, 50%, 78% {
+    transform: translateY(0.6px);
+  }
+}
+
+@keyframes laugh3d-cheeks {
+  0%, 100% {
+    transform: translateY(0px) scale(1, 1);
+    opacity: 0.9;
+  }
+  12%, 38%, 64% {
+    transform: translateY(-2.2px) scale(1.07, 1.04);
+    opacity: 1;
+  }
+  24%, 50%, 78% {
+    transform: translateY(0.6px) scale(0.97, 0.98);
+    opacity: 0.84;
+  }
+}
+
+@keyframes laugh3d-tear-l {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(0deg) scale(0.95);
+  }
+  12% {
+    transform: translate(-2px, -1.5px) rotate(9deg) scale(1.1);
+  }
+  24% {
+    transform: translate(0.5px, 1px) rotate(-5deg) scale(0.92);
+  }
+  38% {
+    transform: translate(-2.8px, -2px) rotate(13deg) scale(1.16);
+  }
+  50% {
+    transform: translate(0.6px, 1.2px) rotate(-6deg) scale(0.92);
+  }
+  64% {
+    transform: translate(-1.8px, -1.2px) rotate(8deg) scale(1.08);
+  }
+  78% {
+    transform: translate(0.3px, 0.5px) rotate(-3deg) scale(0.95);
+  }
+}
+
+@keyframes laugh3d-tear-r {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(0deg) scale(0.95);
+  }
+  12% {
+    transform: translate(2px, -1.5px) rotate(-9deg) scale(1.1);
+  }
+  24% {
+    transform: translate(-0.5px, 1px) rotate(5deg) scale(0.92);
+  }
+  38% {
+    transform: translate(2.8px, -2px) rotate(-13deg) scale(1.16);
+  }
+  50% {
+    transform: translate(-0.6px, 1.2px) rotate(6deg) scale(0.92);
+  }
+  64% {
+    transform: translate(1.8px, -1.2px) rotate(-8deg) scale(1.08);
+  }
+  78% {
+    transform: translate(-0.3px, 0.5px) rotate(3deg) scale(0.95);
+  }
+}
+
+@keyframes laugh3d-shadow {
+  0%, 100% {
+    transform: translateX(-50%) scale(0.96, 1);
+    opacity: 0.72;
+  }
+  12%, 64% {
+    transform: translateX(-50%) scale(0.76, 0.85);
+    opacity: 0.44;
+  }
+  38% {
+    transform: translateX(-50%) scale(0.68, 0.8);
+    opacity: 0.36;
+  }
+  24%, 50% {
+    transform: translateX(-50%) scale(1.1, 1.08);
+    opacity: 0.86;
+  }
+  78% {
+    transform: translateX(-50%) scale(1.02, 1.02);
+    opacity: 0.76;
+  }
+}
+
+.laugh3d-body {
+  --laugh-dur: 1.75s;
+  transform-style: preserve-3d;
+  animation: laugh3d-body var(--laugh-dur) ease-in-out infinite;
+  will-change: transform;
+}
+
+.laugh3d-face {
+  transform-box: view-box;
+  animation: laugh3d-face var(--laugh-dur, 1.75s) ease-in-out infinite;
+}
+
+.laugh3d-gloss {
+  transform-box: view-box;
+  animation: laugh3d-gloss var(--laugh-dur, 1.75s) ease-in-out infinite;
+}
+
+.laugh3d-mouth {
+  transform-box: view-box;
+  transform-origin: 70px 76px;
+  animation: laugh3d-mouth var(--laugh-dur, 1.75s) ease-in-out infinite;
+}
+
+.laugh3d-tongue {
+  transform-box: view-box;
+  transform-origin: 70px 104px;
+  animation: laugh3d-tongue var(--laugh-dur, 1.75s) ease-in-out infinite;
+}
+
+.laugh3d-eyes {
+  transform-box: view-box;
+  transform-origin: 70px 56px;
+  animation: laugh3d-eyes var(--laugh-dur, 1.75s) ease-in-out infinite;
+}
+
+.laugh3d-brows {
+  transform-box: view-box;
+  transform-origin: 70px 42px;
+  animation: laugh3d-brows var(--laugh-dur, 1.75s) ease-in-out infinite;
+}
+
+.laugh3d-cheeks {
+  transform-box: view-box;
+  transform-origin: 70px 74px;
+  animation: laugh3d-cheeks var(--laugh-dur, 1.75s) ease-in-out infinite;
+}
+
+.laugh3d-tear-l {
+  transform-box: view-box;
+  transform-origin: 36px 62px;
+  animation: laugh3d-tear-l var(--laugh-dur, 1.75s) ease-in-out infinite;
+}
+
+.laugh3d-tear-r {
+  transform-box: view-box;
+  transform-origin: 104px 62px;
+  animation: laugh3d-tear-r var(--laugh-dur, 1.75s) ease-in-out infinite;
+}
+
+.laugh3d-shadow {
+  animation: laugh3d-shadow 1.75s ease-in-out infinite;
+}
+
+@keyframes laugh3d-pop {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  25% {
+    transform: translateY(-10px) scale(1.22, 1.14) rotate(8deg);
+  }
+  52% {
+    transform: translateY(2px) scale(1.06, 0.9) rotate(-6deg);
+  }
+  75% {
+    transform: translateY(-4px) scale(1.08, 1.05) rotate(3deg);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.laugh3d-burst {
+  animation: laugh3d-pop 620ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-mochi-dot {
+  animation: mochi-bounce 1.15s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+
+.animate-msg-left {
+  animation: msg-in-left 260ms cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
+}
+
+.animate-msg-right {
+  animation: msg-in-right 260ms cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
+}
+
+.animate-tapback {
+  animation: tapback-pop 300ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-float-3d {
+  animation: float-3d 4.2s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.animate-orb-drift {
+  animation: orb-drift 14s ease-in-out infinite;
+}
+
+.animate-boop-heart {
+  animation: boop-heart 850ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mochi-dot,
+  .animate-msg-left,
+  .animate-msg-right,
+  .animate-tapback,
+  .animate-float-3d,
+  .animate-orb-drift,
+  .animate-boop-heart {
+    animation: none;
+  }
+  .laugh3d-body,
+  .laugh3d-face,
+  .laugh3d-gloss,
+  .laugh3d-mouth,
+  .laugh3d-tongue,
+  .laugh3d-eyes,
+  .laugh3d-brows,
+  .laugh3d-cheeks,
+  .laugh3d-tear-l,
+  .laugh3d-tear-r,
+  .laugh3d-shadow {
+    animation-duration: 3.4s;
+  }
+  .cute-btn:hover:not(:disabled),
+  .cute-btn:active:not(:disabled) {
+    transform: none;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Mochi Chat",
+  "description": "An iPhone SMS-inspired frosted glass chat interface ready to connect with any AI brain.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

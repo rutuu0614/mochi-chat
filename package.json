@@ -1,36 +1,128 @@
 {
-  "name": "mochi-chat",
-  "private": true,
-  "version": "1.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "tsx server.ts",
-    "build": "vite build",
-    "start": "npx tsx server.ts",
-    "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
-  },
-  "dependencies": {
-    "@google/genai": "^2.4.0",
-    "@tailwindcss/vite": "^4.3.3",
-    "@vitejs/plugin-react": "^6.1.1",
-    "dotenv": "^17.2.3",
-    "express": "^4.21.2",
-    "lucide-react": "^0.546.0",
-    "react": "^19.0.1",
-    "react-dom": "^19.0.1",
-    "vite": "^8.3.0"
-  },
-  "devDependencies": {
-    "@types/express": "^4.17.21",
-    "@types/node": "^22.14.0",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "autoprefixer": "^10.4.21",
-    "esbuild": "^0.25.0",
-    "tailwindcss": "^4.3.3",
-    "tsx": "^4.21.0",
-    "typescript": "^7.0.2"
-  }
-}
+  "exportedAt": "2026-12-17T14:30:47.332Z",
+  "phrases": [
+    "чи нээрээ юм өгөөд байна шүү",
+    "арай арай",
+    "сэргээд ирлээ",
+    "чамаас юм авцан",
+    "юу шаадаан?",
+    "боожгой вэ",
+    "дураараа хар юу вэ",
+    "битгий заваан юм яриад байгаарай",
+    "гуцаж өгж байнаа хахаха",
+    "за болиочдээ брооний жээмс",
+    "хуцаа хуц"
+  ],
+  "trainingExamples": [
+    {
+      "id": "bb91aede-3fe4-479b-b858-391579016f4e",
+      "question": "төрөө turuu toroo",
+      "idealReply": "Боол чи эзнийг нэрийг битгий хамаагүй хэлээд бай",
+      "createdAt": "2026-12-17T14:26:18.318Z"
+    },
+    {
+      "id": "fa13ab55-ebae-475d-99bc-2c4e39cde99d",
+      "question": "gomdloo",
+      "idealReply": "үйлийн үрээ эдэлж байгаа чинь тэр",
+      "createdAt": "2026-12-17T14:24:58.403Z"
+    },
+    {
+      "id": "bd5f5bff-3d50-4cb9-b0db-9adf6d321da2",
+      "question": "hairaa, hair, xair, mini hair",
+      "idealReply": "хайр майр хөөрөөд байгаарай",
+      "createdAt": "2026-12-17T14:19:12.768Z"
+    },
+    {
+      "id": "16b43703-16f2-4274-9383-e9c3b0c89692",
+      "question": "hahaah, xaxaxa, hhhhaaa, hhhhh, kkkkkk",
+      "idealReply": "ineetei bna u sda mine",
+      "createdAt": "2026-12-17T14:18:18.182Z"
+    },
+    {
+      "id": "8670aeb3-a21f-4790-ab6b-b159f09405a7",
+      "question": "lalar, llr, lalr, lrlr",
+      "idealReply": "Чи өөрөө лалар",
+      "createdAt": "2026-12-17T14:17:36.335Z"
+    }
+  ],
+  "chatLogs": [
+    {
+      "id": "e8701639-1842-4947-a09c-fb27d8bb2d9b",
+      "timestamp": "2026-12-17T14:28:56.266Z",
+      "userId": "usr_1797515118828_fy35ee",
+      "userName": "sda",
+      "sessionId": "chat_1797515124785_rm3qpq",
+      "userMessage": "chi yu hij chadahiin be?",
+      "botReply": "архи ууж агсан согтуу тавихаас бусдыг бол чадах байхаа. Гэхдээ намайг бэрд гэж битгий бодоорой, брони жэймс? 💀"
+    },
+    {
+      "id": "aaaaf224-946c-4259-94e1-6ccd0dd3f190",
+      "timestamp": "2026-12-17T14:26:53.297Z",
+      "userId": "usr_1797515118828_fy35ee",
+      "userName": "sda",
+      "sessionId": "chat_1797515124785_rm3qpq",
+      "userMessage": "төрөөгийн шээс",
+      "botReply": "Тэр лаларуудаа яриад байна уу, эсвэл чи өөрөө сэргээд ирлээ дээ 😂 юу шаадаан? 💀"
+    },
+    {
+      "id": "c393fefd-787e-4ba0-b19b-482bee49e849",
+      "timestamp": "2026-12-17T14:24:31.608Z",
+      "userId": "usr_1797515118828_fy35ee",
+      "userName": "sda",
+      "sessionId": "chat_1797515124785_rm3qpq",
+      "userMessage": "uhej bhdaa taarsan muu tiiren",
+      "botReply": "мхм тийрсэн тийрсэн"
+    },
+    {
+      "id": "74d16576-687e-40a0-aa59-850cab46f969",
+      "timestamp": "2026-12-17T14:22:27.315Z",
+      "userId": "usr_1797515374534_0iyyax",
+      "userName": "Nomii",
+      "sessionId": "chat_1797515379361_fkk8dw",
+      "userMessage": "gomdlooo zaaa",
+      "botReply": "Гомдоод бүр сүйд болж байх шив дээ, Номио. 😂 Заза, ямар нэгэн юм өгөөд цайруулчихвал дээр байх аа, тийм үү? 👀 Гомдлоо хурдан буцааж аваач!"
+    },
+    {
+      "id": "e4557779-bd41-4a8f-acbd-85545dafad6a",
+      "timestamp": "2026-12-17T14:22:17.010Z",
+      "userId": "usr_1797515374534_0iyyax",
+      "userName": "Nomii",
+      "sessionId": "chat_1797515379361_fkk8dw",
+      "userMessage": "chi Turuugiin bool uu ain chi",
+      "botReply": "Гомдлоо гэхээсээ илүү хүнийг боол болгох санаатай шааж өгч байна уу даа, Номио? 😂 Хэн хэнийхээ боол биш ээ, зүгээр л чамтай тархи уралдуулж чатлада"
+    },
+    {
+      "id": "88480272-22b2-44ed-bddb-0c2bfceedcbd",
+      "timestamp": "2026-12-17T14:21:17.635Z",
+      "userId": "usr_1797515374534_0iyyax",
+      "userName": "Nomii",
+      "sessionId": "chat_1797515379361_fkk8dw",
+      "userMessage": "cham hen zaaj ugsun ainn chi turuuhen l nmg hairaa geed bsn bizdee",
+      "botReply": "Хайр майр гээд хөөрөөд байсан чинь чи өөрөө түрүүлж \"хайраа\" гээд эхлүүлсэн биз дээ, Номио? 😂 Одоо"
+    },
+    {
+      "id": "c7d1625b-0afc-4d02-958e-859e802d211a",
+      "timestamp": "2026-12-17T14:20:32.038Z",
+      "userId": "usr_1797515374534_0iyyax",
+      "userName": "Nomii",
+      "sessionId": "chat_1797515379361_fkk8dw",
+      "userMessage": "hairaaa yu hj bna",
+      "botReply": "Хайр майр гээд хөөрөөд байгаарай, Номио. 😂 Зүгээр л чамтай маргалдаад сууж байна даа. 👀"
+    },
+    {
+      "id": "75e7484b-56c1-4ded-be5b-08107fe94787",
+      "timestamp": "2026-12-17T14:19:40.578Z",
+      "userId": "usr_1797515118828_fy35ee",
+      "userName": "sda",
+      "sessionId": "chat_1797515124785_rm3qpq",
+      "userMessage": "hairtai shu sda mien",
+      "botReply": "хайр майр хөөрөөд байгаарай 😂 арай л хурдан дурлачихдаг сда минь 💀"
+    },
+    {
+      "id": "7e83b429-d30c-4b0a-b620-2c3f7ebc4fac",
+      "timestamp": "2026-12-17T14:18:45.509Z",
+      "userId": "usr_1797515118828_fy35ee",
+      "userName": "sda",
+      "sessionId": "chat_1797515124785_rm3qpq",
+      "userMessage": "kkkk",
+      "botReply": "инээтэй бна u sda mine 😂 өөрөө тэг
